@@ -201,7 +201,7 @@ footer { color: var(--muted); font-size: 14px; }
 
       var pic = el("div", "pic");
       var img = el("img");
-      img.src = "img/" + String(n).padStart(2, "0") + ".jpg";
+      img.src = String(n).padStart(2, "0") + ".jpg";
       img.alt = "Capa de " + title;
       img.loading = "lazy";
       pic.appendChild(img);
