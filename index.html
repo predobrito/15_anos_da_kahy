@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lista de Livros 15 Anos</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&display=swap">
+<style>
+/* Layout: cabeçalho com o "15" grande, painel de nome + resumo, grade de cartões de livros */
+:root {
+  --bg: #F6F2FA;
+  --surface: #FFFFFF;
+  --ink: #2B1B3D;
+  --muted: #65577A;
+  --line: #E0D6EC;
+  --accent: #B0286B;
+  --accent-ink: #FFFFFF;
+  --ok: #1F7A55;
+  --ok-bg: #DDF2E8;
+  --wait: #8A5200;
+  --wait-bg: #FCEBCB;
+  --free: #4A3B60;
+  --free-bg: #EEE7F6;
+  --display: "DM Serif Display", Georgia, serif;
+  --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #170F22; --surface: #231733; --ink: #F1E9FA; --muted: #B6A8CA; --line: #3A2A52;
+    --accent: #E0558F; --accent-ink: #1B0C14;
+    --ok: #5CD3A0; --ok-bg: #17382B; --wait: #F2BE63; --wait-bg: #3E2C0B;
+    --free: #CDBFE0; --free-bg: #2E2142;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #170F22; --surface: #231733; --ink: #F1E9FA; --muted: #B6A8CA; --line: #3A2A52;
+  --accent: #E0558F; --accent-ink: #1B0C14;
+  --ok: #5CD3A0; --ok-bg: #17382B; --wait: #F2BE63; --wait-bg: #3E2C0B;
+  --free: #CDBFE0; --free-bg: #2E2142;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.5; margin: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 24px; }
+header { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.big { font-family: var(--display); font-size: clamp(72px, 16vw, 120px); line-height: .85; color: var(--accent); letter-spacing: -2px; }
+header h1 { font-family: var(--display); font-weight: 400; font-size: clamp(26px, 5vw, 38px); line-height: 1.1; margin: 0; text-wrap: balance; }
+header p { margin: 6px 0 0; color: var(--muted); max-width: 46ch; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: grid; gap: 18px; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; counter-reset: s; }
+.steps li { counter-increment: s; display: flex; gap: 10px; align-items: flex-start; color: var(--muted); font-size: 15px; min-width: 0; }
+.steps li::before { content: counter(s); flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+.steps b { color: var(--ink); font-weight: 700; }
+.who { display: grid; gap: 6px; }
+.who label { font-weight: 700; font-size: 14px; }
+.who input { font: inherit; padding: 12px 14px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); width: 100%; max-width: 360px; }
+.who input:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.who.need input { border-color: var(--accent); }
+.summary { display: grid; gap: 10px; }
+.bar { display: grid; grid-template-columns: repeat(15, 1fr); gap: 4px; }
+.bar i { height: 10px; border-radius: 3px; background: var(--free-bg); }
+.bar i.r { background: var(--wait); }
+.bar i.c { background: var(--ok); }
+.counts { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.counts b { color: var(--ink); }
+.notice { border-radius: 10px; padding: 10px 14px; font-size: 15px; background: var(--wait-bg); color: var(--wait); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; grid-template-rows: auto 1fr auto; gap: 12px; min-width: 0; }
+.card.taken { background: transparent; border-style: dashed; }
+.card.taken h2 { color: var(--muted); }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.num { font-family: var(--display); font-size: 26px; color: var(--accent); font-variant-numeric: tabular-nums; line-height: 1; }
+.chip { font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--free-bg); color: var(--free); white-space: nowrap; }
+.chip.r { background: var(--wait-bg); color: var(--wait); }
+.chip.c { background: var(--ok-bg); color: var(--ok); }
+.card h2 { margin: 0; font-size: 19px; line-height: 1.25; font-weight: 700; text-wrap: balance; overflow-wrap: anywhere; }
+.by { margin: 0; font-size: 14px; color: var(--muted); min-height: 21px; }
+.by strong { color: var(--ink); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+button { font: inherit; font-weight: 700; font-size: 15px; padding: 10px 16px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+button.main { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+button.ok { background: var(--ok); border-color: var(--ok); color: var(--surface); }
+button.danger { border-color: var(--accent); color: var(--accent); }
+button:disabled { opacity: .5; cursor: not-allowed; }
+.toast { position: fixed; left: max(16px, env(safe-area-inset-left, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); margin: 0 auto; max-width: 440px; background: var(--ink); color: var(--bg); padding: 12px 16px; border-radius: 12px; font-size: 15px; z-index: 20; box-shadow: 0 6px 24px rgba(0,0,0,.25); }
+footer { color: var(--muted); font-size: 14px; }
+@media (prefers-reduced-motion: no-preference) { .card { transition: background .2s, border-color .2s; } }
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <header>
+    <div class="big" aria-hidden="true">15</div>
+    <div>
+      <h1>Lista de livros dos 15 anos</h1>
+      <p>Cada livro só pode ser dado por uma pessoa. Quando você escolhe, ele aparece como indisponível para o resto da família.</p>
+    </div>
+  </header>
+
+  <section class="panel" aria-label="Como usar">
+    <ol class="steps">
+      <li><span><b>Digite seu nome</b> no campo abaixo.</span></li>
+      <li><span>Toque em <b>Vou dar este</b> no livro que escolheu.</span></li>
+      <li><span>Depois da compra, toque em <b>Já comprei</b>.</span></li>
+    </ol>
+    <div class="who" id="who">
+      <label for="nome">Seu nome</label>
+      <input id="nome" type="text" autocomplete="given-name" maxlength="30" placeholder="Ex.: Tia Marta">
+    </div>
+    <div class="summary">
+      <div class="bar" id="bar" aria-hidden="true"></div>
+      <div class="counts" id="counts" aria-live="polite">Carregando a lista…</div>
+    </div>
+    <div class="notice" id="notice" hidden></div>
+  </section>
+
+  <main class="grid" id="grid" aria-label="Livros"></main>
+
+  <footer>As escolhas são salvas na hora. A lista atualiza sozinha a cada poucos segundos.</footer>
+</div>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script>
+(function () {
+  // >>> COLE AQUI a URL do seu Realtime Database (veja o LEIAME.md). Exemplo:
+  // var DB_URL = "https://lista-15-anos-94b1a-default-rtdb.firebaseio.com/";
+  var DB_URL = "https://console.firebase.google.com/project/lista-15-anos-94b1a/database/lista-15-anos-94b1a-default-rtdb/data/~2F?hl=pt-br";
+
+  var BOOKS = [
+    "Orgulho e Preconceito", "Diário de Anne Frank", "Crepúsculo", "Saving 6", "Redeeming 6",
+    "Confiando em Nós Dois", "A Hora da Estrela", "O Morro dos Ventos Uivantes", "1984 (George Orwell)",
+    "Noites Brancas", "A Paciente Silenciosa", "O Clube dos Amigos Imaginários",
+    "A Biblioteca da Meia-Noite", "Sociedade dos Poetas Mortos", "A Última Carta"
+  ];
+  var configured = DB_URL.indexOf("http") === 0;
+  if (configured) DB_URL = DB_URL.replace(/\/+$/, "");
+  var loaded = false, canWrite = configured, busy = false, lastJson = "";
+  var claims = {}, confirming = null, myName = "";
+  var $ = function (id) { return document.getElementById(id); };
+  var nome = $("nome");
+
+  try { myName = localStorage.getItem("lista15_nome") || ""; } catch (e) {}
+  nome.value = myName;
+  nome.addEventListener("input", function () {
+    myName = nome.value.trim();
+    try { localStorage.setItem("lista15_nome", myName); } catch (e) {}
+    $("who").classList.remove("need");
+    render();
+  });
+
+  function key(n) { return "b" + (n < 10 ? "0" + n : n); }
+  function url(path) { return DB_URL + "/claims" + (path ? "/" + path : "") + ".json"; }
+  function same(a, b) { return a && b && a.trim().toLowerCase() === b.trim().toLowerCase(); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  var toastTimer;
+  function toast(msg) {
+    var t = $("toast"); t.textContent = msg; t.hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.hidden = true; }, 4500);
+  }
+  function fmt(iso) {
+    try { return new Date(iso).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }); } catch (e) { return ""; }
+  }
+
+  function render() {
+    var grid = $("grid"); grid.textContent = "";
+    var nR = 0, nC = 0;
+    BOOKS.forEach(function (title, i) {
+      var n = i + 1, c = claims[n];
+      if (c && c.status === "comprado") nC++; else if (c) nR++;
+      var mine = c && same(c.name, myName);
+      var card = el("article", "card" + (c ? " taken" : ""));
+      var top = el("div", "top");
+      top.appendChild(el("span", "num", String(n).padStart(2, "0")));
+      var chip;
+      if (!loaded) chip = el("span", "chip", "Carregando…");
+      else if (!c) chip = el("span", "chip", "Disponível");
+      else if (c.status === "comprado") chip = el("span", "chip c", "Comprado");
+      else chip = el("span", "chip r", "Já escolhido");
+      top.appendChild(chip);
+      card.appendChild(top);
+
+      var mid = el("div");
+      mid.appendChild(el("h2", null, title));
+      var by = el("p", "by");
+      if (c) {
+        by.appendChild(document.createTextNode(c.status === "comprado" ? "Comprado por " : "Quem vai dar: "));
+        by.appendChild(el("strong", null, c.name));
+        if (c.at) by.appendChild(document.createTextNode(" · " + fmt(c.at)));
+      }
+      mid.appendChild(by);
+      card.appendChild(mid);
+
+      var act = el("div", "actions");
+      if (loaded && !c) {
+        var b = el("button", "main", "Vou dar este");
+        b.disabled = !canWrite || busy;
+        b.addEventListener("click", function () { claim(n); });
+        act.appendChild(b);
+      } else if (loaded && c && mine) {
+        if (c.status !== "comprado") {
+          var ok = el("button", "ok", "Já comprei");
+          ok.disabled = busy; ok.addEventListener("click", function () { setStatus(n, "comprado"); });
+          act.appendChild(ok);
+        } else {
+          var back = el("button", null, "Ainda não comprei");
+          back.disabled = busy; back.addEventListener("click", function () { setStatus(n, "reservado"); });
+          act.appendChild(back);
+        }
+        var rel = el("button", "danger", confirming === n ? "Confirmar: liberar livro" : "Liberar");
+        rel.disabled = busy;
+        rel.addEventListener("click", function () {
+          if (confirming === n) release(n); else { confirming = n; render(); }
+        });
+        act.appendChild(rel);
+        if (confirming === n) {
+          var no = el("button", null, "Cancelar");
+          no.addEventListener("click", function () { confirming = null; render(); });
+          act.appendChild(no);
+        }
+      }
+      card.appendChild(act);
+      grid.appendChild(card);
+    });
+
+    var bar = $("bar"); bar.textContent = "";
+    [].concat(Array(nC).fill("c"), Array(nR).fill("r"), Array(15 - nC - nR).fill("")).forEach(function (k) { bar.appendChild(el("i", k)); });
+    var counts = $("counts"); counts.textContent = "";
+    if (loaded) {
+      [["Disponíveis", 15 - nR - nC], ["Escolhidos", nR], ["Comprados", nC]].forEach(function (p) {
+        var s = el("span"); s.appendChild(el("b", null, String(p[1]))); s.appendChild(document.createTextNode(" " + p[0].toLowerCase())); counts.appendChild(s);
+      });
+    } else counts.textContent = "Carregando a lista…";
+  }
+
+  function needName() {
+    if (myName) return false;
+    $("who").classList.add("need"); nome.focus();
+    toast("Digite seu nome antes de escolher um livro.");
+    return true;
+  }
+  function showNotice(msg) { var nt = $("notice"); nt.hidden = !msg; nt.textContent = msg || ""; }
+
+  function ingest(data) {
+    var m = {};
+    if (data) Object.keys(data).forEach(function (k) {
+      var v = data[k];
+      if (v && typeof v === "object" && v.n && v.name) m[v.n] = v;
+    });
+    var j = JSON.stringify(m);
+    var first = !loaded;
+    loaded = true;
+    if (j !== lastJson || first) { lastJson = j; claims = m; render(); }
+  }
+
+  async function refresh() {
+    if (!configured) return;
+    try {
+      var r = await fetch(url(""), { cache: "no-store" });
+      if (!r.ok) throw new Error(r.status);
+      ingest(await r.json());
+      showNotice("");
+    } catch (e) {
+      showNotice("Não foi possível carregar a lista agora. Confira a internet; vamos tentar de novo.");
+    }
+  }
+
+  async function claim(n) {
+    if (needName() || busy) return;
+    busy = true; render();
+    var body = JSON.stringify({ n: n, name: myName, status: "reservado", at: new Date().toISOString() });
+    try {
+      var r;
+      try {
+        // grava só se o livro ainda não existir (evita dois escolherem ao mesmo tempo)
+        r = await fetch(url(key(n)), { method: "PUT", headers: { "if-match": "null_etag" }, body: body });
+      } catch (netErr) {
+        // se o navegador bloquear o cabeçalho, confere antes de gravar
+        var g = await (await fetch(url(key(n)), { cache: "no-store" })).json();
+        if (g && g.name) { toast("Este livro já foi escolhido por " + g.name + "."); return; }
+        r = await fetch(url(key(n)), { method: "PUT", body: body });
+      }
+      if (r.status === 412) {
+        var cur = await (await fetch(url(key(n)), { cache: "no-store" })).json();
+        toast("Este livro já foi escolhido por " + ((cur && cur.name) || "outra pessoa") + ".");
+      } else if (!r.ok) throw new Error(r.status);
+      else toast("Pronto! O livro " + n + " agora é seu.");
+    } catch (e) {
+      toast("Não foi possível salvar. Verifique sua conexão e tente de novo.");
+    } finally { busy = false; await refresh(); render(); }
+  }
+
+  async function setStatus(n, status) {
+    if (busy) return; busy = true; render();
+    try {
+      var r = await fetch(url(key(n)), { method: "PATCH", body: JSON.stringify({ status: status }) });
+      if (!r.ok) throw new Error(r.status);
+      toast(status === "comprado" ? "Registrado: livro " + n + " comprado." : "Livro " + n + " voltou para escolhido.");
+    } catch (e) { toast("Não foi possível salvar. Tente de novo."); }
+    finally { busy = false; await refresh(); render(); }
+  }
+
+  async function release(n) {
+    if (busy) return; busy = true; confirming = null; render();
+    try {
+      var r = await fetch(url(key(n)), { method: "DELETE" });
+      if (!r.ok) throw new Error(r.status);
+      toast("Livro " + n + " liberado para a família.");
+    } catch (e) { toast("Não foi possível liberar. Tente de novo."); }
+    finally { busy = false; await refresh(); render(); }
+  }
+
+  render();
+  if (!configured) {
+    showNotice("Falta configurar o banco de dados. Abra o arquivo LEIAME.md e siga o passo a passo.");
+  } else {
+    refresh();
+    setInterval(function () { if (!document.hidden && !busy) refresh(); }, 5000);
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) refresh(); });
+  }
+})();
+</script>
+</body>
+</html>
